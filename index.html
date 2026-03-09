@@ -54,6 +54,13 @@ padding:10px;
 border-radius:8px;
 }
 
+.tools{
+display:flex;
+gap:5px;
+padding:10px;
+background:#020617;
+}
+
 </style>
 
 </head>
@@ -67,6 +74,14 @@ DiNHCT AI Video
 <div class="chat" id="chat">
 
 <div>AI: Bạn muốn tạo video gì?</div>
+
+</div>
+
+<div class="tools">
+
+<input type="file" id="upload" accept="video/*">
+
+<button onclick="uploadVideo()">📎 Tải video</button>
 
 </div>
 
@@ -119,6 +134,36 @@ chat.innerHTML += `
 chat.scrollTop=chat.scrollHeight
 
 },2000)
+
+}
+
+function uploadVideo(){
+
+let file=document.getElementById("upload").files[0]
+
+if(!file) return
+
+let url=URL.createObjectURL(file)
+
+let chat=document.getElementById("chat")
+
+chat.innerHTML += "<div>📎 Bạn đã tải video</div>"
+
+chat.innerHTML += `
+
+<div class="video-box">
+
+<video width="100%" controls>
+
+<source src="${url}">
+
+</video>
+
+</div>
+
+`
+
+chat.scrollTop=chat.scrollHeight
 
 }
 
